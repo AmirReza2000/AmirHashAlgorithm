@@ -23,7 +23,7 @@ namespace AmirHashAlgorithm
 
 		private void Button_Click(object sender, RoutedEventArgs e)
 		{
-			//موقت
+			//موقت1
 			//موقت
 			var Input = MyTextBox.Text;
 			Input = Input.Trim();
