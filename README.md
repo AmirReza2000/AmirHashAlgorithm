@@ -1,1 +1,2 @@
 # AmirHashAlgorithm
+سلام خوبی
