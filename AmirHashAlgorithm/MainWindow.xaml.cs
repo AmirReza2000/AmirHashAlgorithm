@@ -34,6 +34,7 @@ namespace AmirHashAlgorithm
 				yourSha.Show();
 			}
 			//tasti2
+			//tasti2
 
 		}
 		private static string GetSha256(string value)
