@@ -42,6 +42,9 @@ namespace AmirHashAlgorithm
 		private static string GetSha256(string value)
 		{
 			//tasti5
+			//tasti5
+			//tasti5
+			//tasti5
 			var stringBuilder =
 				new System.Text.StringBuilder();
 			value = value.Insert(2, "E$p%+E+A=dg$");
