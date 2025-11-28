@@ -1,25 +1,30 @@
-﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.8.34330.188
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AmirHashAlgorithm", "AmirHashAlgorithm\AmirHashAlgorithm.csproj", "{45776BE8-E85E-482E-957B-689C82620EB8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AmirHashAlgorithm", "AmirHashAlgorithm\\AmirHashAlgorithm.csproj", "{45776BE8-E85E-482E-957B-689C82620EB8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AmirHashAlgorithm.Tests", "AmirHashAlgorithm.Tests\\AmirHashAlgorithm.Tests.csproj", "{FEAD303B-711A-4B93-B6E3-890847111AC3}"
 EndProject
 Global
-	GlobalSection(SolutionConfigurationPlatforms) = preSolution
-		Debug|Any CPU = Debug|Any CPU
-		Release|Any CPU = Release|Any CPU
-	EndGlobalSection
-	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{45776BE8-E85E-482E-957B-689C82620EB8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{45776BE8-E85E-482E-957B-689C82620EB8}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{45776BE8-E85E-482E-957B-689C82620EB8}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{45776BE8-E85E-482E-957B-689C82620EB8}.Release|Any CPU.Build.0 = Release|Any CPU
-	EndGlobalSection
-	GlobalSection(SolutionProperties) = preSolution
-		HideSolutionNode = FALSE
-	EndGlobalSection
-	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {5D45C943-F739-4057-A7E9-9F7372B6461B}
-	EndGlobalSection
+GlobalSection(SolutionConfigurationPlatforms) = preSolution
+Debug|Any CPU = Debug|Any CPU
+Release|Any CPU = Release|Any CPU
+EndGlobalSection
+GlobalSection(ProjectConfigurationPlatforms) = postSolution
+{45776BE8-E85E-482E-957B-689C82620EB8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+{45776BE8-E85E-482E-957B-689C82620EB8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+{45776BE8-E85E-482E-957B-689C82620EB8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+{45776BE8-E85E-482E-957B-689C82620EB8}.Release|Any CPU.Build.0 = Release|Any CPU
+{FEAD303B-711A-4B93-B6E3-890847111AC3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+{FEAD303B-711A-4B93-B6E3-890847111AC3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+{FEAD303B-711A-4B93-B6E3-890847111AC3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+{FEAD303B-711A-4B93-B6E3-890847111AC3}.Release|Any CPU.Build.0 = Release|Any CPU
+EndGlobalSection
+GlobalSection(SolutionProperties) = preSolution
+HideSolutionNode = FALSE
+EndGlobalSection
+GlobalSection(ExtensibilityGlobals) = postSolution
+SolutionGuid = {5D45C943-F739-4057-A7E9-9F7372B6461B}
+EndGlobalSection
 EndGlobal

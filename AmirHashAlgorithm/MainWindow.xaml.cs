@@ -1,73 +1,64 @@
-﻿using System.Text;
+using System;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using AmirHashAlgorithm.Services;
 
 namespace AmirHashAlgorithm
 {
-	/// <summary>
-	/// Interaction logic for MainWindow.xaml
-	/// </summary>
-	public partial class MainWindow : Window
-	{
-		public MainWindow()
-		{
-			InitializeComponent();
-		}
+    public partial class MainWindow : Window
+    {
+        private readonly HashingService _hashingService = new();
 
-		private void Button_Click(object sender, RoutedEventArgs e)
-		{
-			
-			var Input = MyTextBox.Text;
-			Input = Input.Trim();
-			if (!string.IsNullOrEmpty(Input))
-			{
-				var result = GetSha256(Input);
-				var yourSha = new AmirHash();
-				yourSha.Result.Text = result;
-				yourSha.Show();
-			}
-			//tasti2
-			//tasti4
+        public MainWindow()
+        {
+            InitializeComponent();
+            UpdateValidationState();
+        }
 
-		}
-		private static string GetSha256(string value)
-		{
-			//tasti5
-			//tasti5
-			//tasti5
-			//tasti5
-			var stringBuilder =
-				new System.Text.StringBuilder();
-			value = value.Insert(2, "E$p%+E+A=dg$");
-			try
-			{
-				using (var mySHA256 = System.Security.Cryptography.SHA256.Create())
-				{
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            var input = MyTextBox.Text.Trim();
+            var salt = string.IsNullOrWhiteSpace(SaltTextBox.Text) ? null : SaltTextBox.Text.Trim();
 
-					var valueBytes =
-						System.Text.Encoding.UTF8.GetBytes(s: value);
+            try
+            {
+                var result = _hashingService.ComputeSha256(input, salt);
+                var yourSha = new AmirHash(result)
+                {
+                    Owner = this
+                };
+                yourSha.Show();
+                DisplayStatus("Hash generated successfully.", Brushes.Green);
+            }
+            catch (Exception ex)
+            {
+                DisplayStatus(ex.Message, Brushes.Firebrick);
+            }
+        }
 
-					// Compute the hash of the fileStream.
-					byte[] hashBytes =
-						mySHA256.ComputeHash(buffer: valueBytes);
-					var result =
-					System.Convert
-					.ToBase64String(inArray: hashBytes);
-					return result;
+        private void Input_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+            UpdateValidationState();
+        }
 
-				}
-			}
-			catch
-			{
-				return string.Empty;
-			}
-		}
-	}
+        private void UpdateValidationState()
+        {
+            var hasInput = !string.IsNullOrWhiteSpace(MyTextBox.Text);
+            HashButton.IsEnabled = hasInput;
+            if (!hasInput)
+            {
+                DisplayStatus("Please enter text to hash.", Brushes.Firebrick);
+            }
+            else
+            {
+                DisplayStatus(string.Empty, Brushes.Black);
+            }
+        }
+
+        private void DisplayStatus(string message, Brush color)
+        {
+            MyLabel.Content = message;
+            MyLabel.Foreground = color;
+        }
+    }
 }
